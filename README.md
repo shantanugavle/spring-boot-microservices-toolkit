@@ -1,61 +1,23 @@
 # Spring Boot Microservices Toolkit
 
-An open-source reference project for building scalable, resilient, secure, and event-driven microservices using Java and Spring Boot.
+Early-stage educational reference project for Java backend developers. The initial version demonstrates a single Spring Boot order service, atomic in-memory idempotency and interchangeable shipping strategies. It is not a production system or a deployed microservices platform.
 
-## Project Objective
+## Run locally
+Prerequisites: JDK 17 and Maven 3.6.3 or later.
 
-Bridge the gap between theoretical microservices concepts and practical enterprise-grade implementations through reusable code examples, architecture documentation, and engineering best practices.
+```sh
+mvn verify
+mvn spring-boot:run
+curl -X POST http://localhost:8080/orders -H 'Content-Type: application/json' -H 'Idempotency-Key: demo-1' -d '{"product":"book","quantity":2}'
+```
+Repeat the request to receive the same order ID. Change the quantity with the same key to receive HTTP 409. Invalid input returns HTTP 400. Successful requests return HTTP 200.
 
-## Planned Technology Stack
+## Roadmap
+- [x] Initial order API and in-memory idempotency example
+- [x] Strategy pattern example and test source
+- [ ] Persistent idempotency and expiration
+- [ ] Kafka, Saga and transactional outbox
+- [ ] API gateway, resilience, authentication and observability
+- [ ] Containerized multi-service examples
 
-- Java 17
-- Spring Boot
-- Spring Security
-- Apache Kafka
-- MongoDB and PostgreSQL
-- Resilience4j
-- Docker
-- Prometheus and Grafana
-- JUnit 5 and Mockito
-- Maven
-
-## Development Roadmap
-
-- [ ] Microservices architecture
-- [ ] API Gateway and service discovery
-- [ ] Kafka event-driven communication
-- [ ] Saga design pattern
-- [ ] Transactional Outbox pattern
-- [ ] Idempotency and duplicate event handling
-- [ ] Distributed locking
-- [ ] Circuit breaker and retry mechanisms
-- [ ] JWT authentication and authorization
-- [ ] Java concurrency and CompletableFuture
-- [ ] Design pattern implementations
-- [ ] Distributed tracing and observability
-- [ ] Automated testing
-- [ ] Architecture diagrams and documentation
-
-## AI-Assisted Engineering
-
-The project aims to explore Claude and Claude Code CLI for:
-
-- Repository-level code analysis
-- Architecture and design reviews
-- Multi-module development
-- Automated test generation
-- Security analysis
-- Performance optimization
-- Technical documentation
-
-## Target Audience
-
-Java developers, backend engineers, technical leads, software architects, and engineers preparing for distributed systems and microservices interviews.
-
-## Project Status
-
-Early-stage development. Contributions, suggestions, and constructive feedback are welcome.
-
-## Maintainer
-
-Shantanu Gavle — Technical Lead with 14+ years of professional software engineering experience, specializing in Java, Spring Boot, microservices, and distributed systems.
+See [architecture notes](docs/architecture.md). GitHub Actions is configured to run Maven verification. No adoption or download metrics are claimed. Contributions and feedback are welcome. Apache-2.0 licensed.
